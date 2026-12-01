@@ -1,0 +1,65 @@
+ <!-- name input -->
+    <h2>Student Form</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <button id="btn">Submit</button>
+
+    <p id="msg"></p>
+
+    
+    <!-- email input -->
+    <h2> Email Form</h2>
+
+    <input type="text" id="email" placeholder="Enter your email">
+    <button id="btn1">Check Email</button>
+
+    <p id="msg1"></p>
+
+    <!-- username length check -->
+    <h2> Username Check</h2>
+
+    <input type="text" id="username" placeholder="Enter your username">
+    <button id="btn2">Check Length</button>
+
+    <p id="msg2"></p>
+
+
+    <script>
+        // name check condition
+        $("#btn").click(function(){
+            var name =$("#name").val().trim();
+
+            if(name ===""){
+                $("#msg").text("Name is required");
+            }else{
+                $("#msg").text("Name Entered Successfully")
+            }
+        });
+
+
+         // email check condition
+        $("#btn1").click(function(){
+            var email =$("#email").val().trim();
+            var pattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if(pattern.test(email)){
+                $("#msg1").text("Email is Valid");
+            }else{
+                $("#msg1").text("Email is invalid");
+            }
+        });
+
+          //user length check
+        $("#btn2").click(function(){
+          
+            var username =$("#username").val().trim();
+
+
+            if(username.length<3){
+                $("#msg2").text("Too Short");
+            }else{
+                $("#msg2").text("Successfulll");
+            }
+        });
+    </script>
